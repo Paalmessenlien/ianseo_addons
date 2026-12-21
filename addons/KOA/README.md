@@ -3,18 +3,20 @@
 A rule set for Ianseo that sets up a competition after the
 [Kings of Archery rules](https://kingsofarcheryseries.com/rules/) (rulebook
 v1.6). This first version covers the **qualification**: three rounds of 30
-arrows with the Kings of Archery scoring.
+arrows with the Kings of Archery scoring, or two rounds for a shorter
+competition.
 
 ## What you get
 
 When you create a competition and choose the rule set **Kings of Archery
-Series (JVD Open)** and the type **Kings of Archery - 3 x 30 arrows**:
+Series (JVD Open)** and one of its two types, **Kings of Archery - 3 x 30
+arrows** or **Kings of Archery - 2 x 30 arrows**:
 
 | | |
 |---|---|
 | Divisions | `R` Recurve, `C` Compound, `B` Barebow |
 | Classes | `M` Men, `W` Women, `SM` Senior Men (50+), `SW` Senior Women (50+) |
-| Rounds | 3 rounds ("distances") of 10 ends x 3 arrows, 300 points each, 900 in all |
+| Rounds | 3 or 2 rounds ("distances") of 10 ends x 3 arrows, 300 points each: 900 in all for 3 x 30, 600 for 2 x 30 |
 | Tens and X | Tens = X + 10, X counted separately |
 
 ### Target faces and scoring
@@ -54,6 +56,10 @@ and 242. High ids are used so they do not collide with faces Ianseo adds later.
 - Ianseo type 38 is reused for the 3 x 30 round. On a server with this add-on,
   the type shows under the KOA rule set only; no other rule set in the public
   Ianseo uses it.
+- The 2 x 30 round uses Ianseo type 6 (Indoor 18), which other rule sets use
+  too. Each rule set has its own setup for the type, so they do not affect
+  each other. The 2 x 30 round is not in the rulebook; it is the same rules
+  with the third round left out.
 - A backup of a KOA competition can be read into an Ianseo without this
   add-on, but the three faces are then missing there. Install the add-on first.
 
@@ -67,6 +73,9 @@ On a local Ianseo 2026-03-01 (rev 348):
 - Arrows entered through Ianseo's scorecard page: compound X, 10, 9 gives 29
   with 2 tens and 1 X; recurve X, 10, 8 gives 28 and a 9 is refused; barebow
   full face X, 10, 5, 1 gives 26 and a 9 is refused.
+- A 2 x 30 competition gets two rounds and the same divisions, classes and
+  faces. Arrows on round 2 are counted with the same values, and an arrow on
+  a third round is refused.
 - With `Modules/Sets/KOA/` and the faces deleted, the self-repair put both back.
   The file part was run from the command line, because the local web server
   may not write to `Modules/Sets/`; the database part was also seen working on
@@ -80,8 +89,9 @@ to ianseo.net, and a real Ianseo update.
 | File | Purpose |
 |---|---|
 | `menu.php` | Loaded by Ianseo on every page. Restores `Modules/Sets/KOA/` and the faces when they are missing or older than the master copy |
-| `set/sets.php` | Registers the rule set and its competition type |
-| `set/Setup_38_KOA.php` | Runs when a competition is created: divisions, classes, rounds, faces |
+| `set/sets.php` | Registers the rule set and its two competition types |
+| `set/Setup_38_KOA.php` | Runs when a 3 x 30 competition is created: divisions, classes, rounds, faces |
+| `set/Setup_6_KOA.php` | The same for a 2 x 30 competition |
 | `set/lib.php` | The face definitions and the division and class lists |
 
 To change the rule set, edit the files in `set/`. On a server, edit

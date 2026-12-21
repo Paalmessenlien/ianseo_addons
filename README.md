@@ -5,7 +5,7 @@ original Ianseo file and that survive Ianseo's own updates.
 
 | Add-on | What it is | Status |
 |---|---|---|
-| [KOA](addons/KOA/README.md) | Rule set for the Kings of Archery Series (JVD Open): 3 x 30 arrows with the Kings of Archery scoring | First version, qualification only |
+| [KOA](addons/KOA/README.md) | Rule set for the Kings of Archery Series (JVD Open): 3 x 30 or 2 x 30 arrows with the Kings of Archery scoring | First version, qualification only |
 
 ## Install on an Ianseo server
 
